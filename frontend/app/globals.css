@@ -1,0 +1,61 @@
+/* frontend/app/globals.css */
+
+/* Tailwind v4 entry point. */
+@import "tailwindcss";
+
+/* Core design tokens. */
+:root {
+  --app-bg: #F5F5F7;
+  --text-main: #1D1D1F;
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+}
+
+/* Global reset. */
+body {
+  background-color: var(--app-bg);
+  color: var(--text-main);
+  font-family: "SF Pro Display", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glass card implemented with native CSS utilities. */
+.glass-card {
+  /* Large backdrop blur. */
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+
+  /* Translucent white border. */
+  border: 1px solid var(--glass-border);
+
+  /* Large rounded corners. */
+  border-radius: 1.5rem;
+
+  /* Translucent white background. */
+  background-color: var(--glass-bg);
+
+  /* Soft glass shadow. */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+
+  /* Smooth transitions. */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glass-card:hover {
+  /* Hover treatment. */
+  box-shadow: 0 12px 24px rgba(0,113,227,0.1);
+  transform: translateY(-2px);
+}
+
+/* Hide scrollbars while preserving scroll behavior. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #0071e3;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
